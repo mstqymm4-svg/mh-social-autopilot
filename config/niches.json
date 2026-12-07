@@ -1,0 +1,317 @@
+[
+  {
+    "id": "painting_decor",
+    "name_ar": "الدهان والديكور الداخلي",
+    "badge_ar": "قطاع الدهان والديكور الداخلي",
+    "visual_scene_no_humans": "modern luxury architectural living room with textured plaster walls, color swatch palettes, brass pendant lamps, paint sample boards, minimalist sofa, empty room with zero people",
+    "palette": {"bg": "#032419", "accent": "#f1d7b0", "accent2": "#cfa56b"}
+  },
+  {
+    "id": "upholstery_furnishing",
+    "name_ar": "التفريش وتنجيد المجالس والكنب",
+    "badge_ar": "قطاع التفريش والمفروشات",
+    "visual_scene_no_humans": "luxurious Arabic majlis and modern velvet sofas, silk and linen fabric swatch rolls, embroidered cushions, warm architectural lighting, empty showroom with zero people",
+    "palette": {"bg": "#0b221a", "accent": "#f3d5a5", "accent2": "#c99a5b"}
+  },
+  {
+    "id": "restaurants_cafes",
+    "name_ar": "المطاعم والكافيهات",
+    "badge_ar": "قطاع المطاعم والكافيهات",
+    "visual_scene_no_humans": "appetizing gourmet fine dining dishes, specialty espresso latte art cups, marble restaurant table setting, warm moody studio lighting, food and tableware only with zero people",
+    "palette": {"bg": "#111214", "accent": "#f5c469", "accent2": "#d98e32"}
+  },
+  {
+    "id": "beauty_salons",
+    "name_ar": "صالونات الزينة والتجميل",
+    "badge_ar": "قطاع صالونات الزينة والتجميل",
+    "visual_scene_no_humans": "luxury beauty spa interior bottles, rose gold cosmetic jars, botanical oils, folded warm towels, spa stones, illuminated vanity mirror in an empty luxury salon room, strictly zero people or faces",
+    "palette": {"bg": "#2b1c1a", "accent": "#f7d5c6", "accent2": "#c9897b"}
+  },
+  {
+    "id": "car_showrooms",
+    "name_ar": "معارض السيارات",
+    "badge_ar": "قطاع معارض السيارات",
+    "visual_scene_no_humans": "sleek luxury SUV and sports sedan parked in an architectural illuminated glass showroom, polished floor reflections, car specification cards on screen, empty showroom with zero people",
+    "palette": {"bg": "#0d131a", "accent": "#e8c88c", "accent2": "#b8904a"}
+  },
+  {
+    "id": "furniture_curtains",
+    "name_ar": "معارض الأثاث والستائر",
+    "badge_ar": "قطاع الأثاث والستائر",
+    "visual_scene_no_humans": "designer modern wooden dining table, sculpted armchairs, flowing floor-to-ceiling linen curtains, ceramic vases in an empty luxury furniture gallery, zero people",
+    "palette": {"bg": "#151d19", "accent": "#ecd5b4", "accent2": "#bd9868"}
+  },
+  {
+    "id": "contracting_finishing",
+    "name_ar": "المقاولات والبناء والتشطيب",
+    "badge_ar": "قطاع المقاولات والتشطيب",
+    "visual_scene_no_humans": "modern luxury villa exterior architecture, clean blueprint floorplans, marble and wood material samples, architectural 3D renders, zero people",
+    "palette": {"bg": "#0f1c1b", "accent": "#f0c97d", "accent2": "#c49345"}
+  },
+  {
+    "id": "real_estate",
+    "name_ar": "العقارات وإدارة الأملاك",
+    "badge_ar": "قطاع العقارات والأملاك",
+    "visual_scene_no_humans": "luxury contemporary residential towers and modern villas at golden hour, architectural map pins and property cards on device screen, empty buildings with zero people",
+    "palette": {"bg": "#082018", "accent": "#f2d6a2", "accent2": "#c79e59"}
+  },
+  {
+    "id": "medical_dental_clinics",
+    "name_ar": "العيادات الطبية وعيادات الأسنان",
+    "badge_ar": "قطاع العيادات والمراكز الطبية",
+    "visual_scene_no_humans": "ultra-clean minimalist modern dental and medical clinic interior, sleek white architectural reception desk, modern medical chair and lighting, appointment calendar UI, strictly empty clinic with zero people",
+    "palette": {"bg": "#0a2224", "accent": "#9be7e0", "accent2": "#58b8b0"}
+  },
+  {
+    "id": "perfumes_oud",
+    "name_ar": "متاجر العطور والعود والبخور",
+    "badge_ar": "قطاع العطور والعود",
+    "visual_scene_no_humans": "crystal luxury perfume flacons, natural agarwood oud chips, ornate golden mabkhara incense burner with subtle wisp of smoke on dark emerald marble, zero people",
+    "palette": {"bg": "#041f16", "accent": "#f5d79b", "accent2": "#c79748"}
+  },
+  {
+    "id": "ac_cooling_maintenance",
+    "name_ar": "صيانة التكييف والتبريد",
+    "badge_ar": "قطاع التكييف والتبريد",
+    "visual_scene_no_humans": "sleek modern wall-mounted smart air conditioner unit in a cool minimalist interior, digital thermostat display, crisp ice-blue air flow graphic accents, zero people",
+    "palette": {"bg": "#0b1c26", "accent": "#a6e1fa", "accent2": "#5cb6e5"}
+  },
+  {
+    "id": "cleaning_pest_control",
+    "name_ar": "شركات التنظيف ومكافحة الحشرات",
+    "badge_ar": "قطاع خدمات التنظيف",
+    "visual_scene_no_humans": "sparkling spotless luxury living room floor and glass windows, sleek eco-friendly cleaning spray bottles and steam machine neatly arranged, fresh bright atmosphere, zero people",
+    "palette": {"bg": "#0a2320", "accent": "#b5f2e6", "accent2": "#66c7b4"}
+  },
+  {
+    "id": "kitchens_marble_doors",
+    "name_ar": "معارض المطابخ والرخام والأبواب",
+    "badge_ar": "قطاع المطابخ والرخام",
+    "visual_scene_no_humans": "bespoke modern Italian kitchen with veined marble island, brushed brass fixtures, matte emerald cabinetry, luxury architectural wooden doors, zero people",
+    "palette": {"bg": "#072018", "accent": "#edd4b2", "accent2": "#c29b68"}
+  },
+  {
+    "id": "electronics_mobiles",
+    "name_ar": "متاجر الإلكترونيات والجوالات",
+    "badge_ar": "قطاع الإلكترونيات والتقنية",
+    "visual_scene_no_humans": "sleek smartphones, wireless headphones, smartwatches and minimalist tech gadgets arranged on matte dark slate pedestals with soft studio rim light, zero people",
+    "palette": {"bg": "#0d1118", "accent": "#b8d4ff", "accent2": "#6e9ef2"}
+  },
+  {
+    "id": "auto_detailing_care",
+    "name_ar": "مراكز العناية بالسيارات والتلميع",
+    "badge_ar": "قطاع العناية بالسيارات",
+    "visual_scene_no_humans": "mirror-gloss ceramic-coated luxury car hood with water droplets beading, studio detailing lights, ceramic coating bottles in background, zero people",
+    "palette": {"bg": "#101419", "accent": "#f3c778", "accent2": "#c98d36"}
+  },
+  {
+    "id": "flowers_gifts",
+    "name_ar": "محلات الزهور وتنسيق الهدايا",
+    "badge_ar": "قطاع الزهور والهدايا",
+    "visual_scene_no_humans": "luxury floral arrangement of ivory roses and eucalyptus in a minimalist ceramic vase, velvet gift boxes tied with champagne satin ribbons, soft studio light, zero people",
+    "palette": {"bg": "#19211c", "accent": "#f7dfd1", "accent2": "#d4a692"}
+  },
+  {
+    "id": "bakeries_sweets_dates",
+    "name_ar": "المخابز ومحلات الحلويات والتمور",
+    "badge_ar": "قطاع الحلويات والتمور",
+    "visual_scene_no_humans": "artisan chocolate pastries, luxury stuffed Medjool dates arranged on gold-rimmed marble trays, warm golden bakery lighting, zero people",
+    "palette": {"bg": "#1d140f", "accent": "#f5d39a", "accent2": "#c7934c"}
+  },
+  {
+    "id": "watches_jewelry",
+    "name_ar": "متاجر الساعات والمجوهرات",
+    "badge_ar": "قطاع الساعات والمجوهرات",
+    "visual_scene_no_humans": "luxury mechanical timepiece and minimalist gold geometric jewelry resting on dark emerald velvet and travertine stone blocks, dramatic macro studio lighting, zero people",
+    "palette": {"bg": "#032016", "accent": "#f7dda4", "accent2": "#c99f4f"}
+  },
+  {
+    "id": "gyms_fitness",
+    "name_ar": "الأندية الرياضية واللياقة",
+    "badge_ar": "قطاع الأندية الرياضية",
+    "visual_scene_no_humans": "high-end architectural gym interior with matte black dumbbells, sleek modern treadmills, warm LED strip lighting on concrete walls, completely empty gym with zero people",
+    "palette": {"bg": "#111518", "accent": "#b7f07a", "accent2": "#78bf3f"}
+  },
+  {
+    "id": "hotels_chalets_resorts",
+    "name_ar": "الفنادق والشاليهات والمنتجعات",
+    "badge_ar": "قطاع الفنادق والشاليهات",
+    "visual_scene_no_humans": "serene luxury private resort chalet pool at twilight, illuminated palm trees, minimalist architectural lounge deck chairs, completely empty resort with zero people",
+    "palette": {"bg": "#081f1e", "accent": "#f3d6a4", "accent2": "#c29b59"}
+  },
+  {
+    "id": "shipping_moving",
+    "name_ar": "شركات الشحن ونقل العفش",
+    "badge_ar": "قطاع الشحن ونقل العفش",
+    "visual_scene_no_humans": "clean modern white delivery van, neatly stacked branded cardboard moving boxes, live GPS route tracking map on screen, zero people",
+    "palette": {"bg": "#0c1b22", "accent": "#f2cf83", "accent2": "#c89941"}
+  },
+  {
+    "id": "plumbing_electrical_materials",
+    "name_ar": "السباكة والكهرباء ومواد البناء",
+    "badge_ar": "قطاع مواد البناء والسباكة",
+    "visual_scene_no_humans": "modern architectural bathroom brass faucets, smart wall switches, ceramic tile swatches and premium hardware tools neatly displayed on dark slate, zero people",
+    "palette": {"bg": "#121a1c", "accent": "#e9c891", "accent2": "#bc914f"}
+  },
+  {
+    "id": "pharmacies_care",
+    "name_ar": "الصيدليات ومتاجر العناية",
+    "badge_ar": "قطاع الصيدليات والعناية",
+    "visual_scene_no_humans": "minimalist glass skincare serums, vitamin supplement bottles, clean modern pharmacy shelves with soft emerald and white architectural lighting, zero people",
+    "palette": {"bg": "#06241d", "accent": "#a9edd8", "accent2": "#5ec2a4"}
+  },
+  {
+    "id": "fashion_abayas_display",
+    "name_ar": "متاجر الأزياء والعباءات",
+    "badge_ar": "قطاع الأزياء والعباءات",
+    "visual_scene_no_humans": "luxury folded black silk fabric and embroidered abayas hanging neatly on minimalist brushed gold boutique garment racks, marble shelves, zero people and zero mannequins",
+    "palette": {"bg": "#0f1715", "accent": "#f2d8b3", "accent2": "#c49c69"}
+  },
+  {
+    "id": "optics_eyewear",
+    "name_ar": "محلات النظارات والبصريات",
+    "badge_ar": "قطاع النظارات والبصريات",
+    "visual_scene_no_humans": "luxury designer sunglasses and optical frames displayed on travertine marble pedestals in soft sculptural studio lighting, zero people",
+    "palette": {"bg": "#121619", "accent": "#f0d4a8", "accent2": "#c29a61"}
+  },
+  {
+    "id": "car_wrapping_ppf",
+    "name_ar": "تغليف السيارات والحماية والتظليل",
+    "badge_ar": "قطاع حماية وتظليل السيارات",
+    "visual_scene_no_humans": "satin matte emerald luxury sports car inside a dark architectural lighting tunnel showcasing smooth protective film finish, zero people",
+    "palette": {"bg": "#041e16", "accent": "#ebd09e", "accent2": "#bd9553"}
+  },
+  {
+    "id": "law_legal_consulting",
+    "name_ar": "مكاتب المحاماة والاستشارات القانونية",
+    "badge_ar": "قطاع المحاماة والاستشارات",
+    "visual_scene_no_humans": "prestigious empty executive law office desk with walnut wood, leather-bound legal volumes, brass balance scales and warm lamp light, zero people",
+    "palette": {"bg": "#071d17", "accent": "#edd2a0", "accent2": "#bf9854"}
+  },
+  {
+    "id": "engineering_architecture",
+    "name_ar": "الاستشارات الهندسية والتصميم المعماري",
+    "badge_ar": "قطاع الهندسة والعمارة",
+    "visual_scene_no_humans": "3D architectural white scale building model, clean CAD blueprints, brass drafting ruler on dark desk, empty studio with zero people",
+    "palette": {"bg": "#0d1b1d", "accent": "#e8d2ae", "accent2": "#b89968"}
+  },
+  {
+    "id": "training_education",
+    "name_ar": "مراكز التدريب والدورات التعليمية",
+    "badge_ar": "قطاع التدريب والتعليم",
+    "visual_scene_no_humans": "modern digital learning dashboard, stylized 3D graduation cap, neat stack of minimalist notebooks and tablet stylus on clean emerald surface, zero people",
+    "palette": {"bg": "#09211d", "accent": "#f4d79f", "accent2": "#c89c52"}
+  },
+  {
+    "id": "travel_tourism",
+    "name_ar": "السفر والسياحة وحجز الرحلات",
+    "badge_ar": "قطاع السفر والسياحة",
+    "visual_scene_no_humans": "scenic turquoise coastal islands aerial landscape, sleek minimalist travel suitcase, boarding pass UI cards, empty serene landscape with zero people",
+    "palette": {"bg": "#082026", "accent": "#f2d69f", "accent2": "#5cc4d1"}
+  },
+  {
+    "id": "home_appliances",
+    "name_ar": "معارض الأجهزة المنزلية",
+    "badge_ar": "قطاع الأجهزة المنزلية",
+    "visual_scene_no_humans": "sleek stainless steel smart refrigerator, minimalist espresso machine and built-in modern oven in an empty designer showroom, zero people",
+    "palette": {"bg": "#11181b", "accent": "#e8d1ad", "accent2": "#b59564"}
+  },
+  {
+    "id": "landscaping_gardens",
+    "name_ar": "تنسيق الحدائق والعشب الصناعي",
+    "badge_ar": "قطاع تنسيق الحدائق",
+    "visual_scene_no_humans": "lush modern villa garden with manicured green lawn, architectural stone pathways, illuminated olive trees and minimalist outdoor pergola, zero people",
+    "palette": {"bg": "#052317", "accent": "#c8f0a8", "accent2": "#7dc468"}
+  },
+  {
+    "id": "lighting_chandeliers",
+    "name_ar": "معارض الإضاءة والثريات والنجف",
+    "badge_ar": "قطاع الإضاءة والثريات",
+    "visual_scene_no_humans": "sculptural modern crystal and brushed brass chandelier glowing warmly inside a dark emerald luxury interior gallery, zero people",
+    "palette": {"bg": "#091b16", "accent": "#fae0a8", "accent2": "#d4a44e"}
+  },
+  {
+    "id": "carpets_flooring_parquet",
+    "name_ar": "معارض السجاد والموكيت والباركيه",
+    "badge_ar": "قطاع السجاد والباركيه",
+    "visual_scene_no_humans": "herringbone oak parquet wood flooring planks, rolled luxury geometric silk rugs, warm architectural sunlight shadows, zero people",
+    "palette": {"bg": "#171915", "accent": "#f0d3a6", "accent2": "#c29860"}
+  },
+  {
+    "id": "event_banquet_planning",
+    "name_ar": "تجهيز الحفلات والمناسبات",
+    "badge_ar": "قطاع تنظيم المناسبات",
+    "visual_scene_no_humans": "grand empty banquet hall table decorated with white orchids, crystal glassware, gold cutlery and warm candlelight, zero people",
+    "palette": {"bg": "#141d19", "accent": "#f6deb4", "accent2": "#caa366"}
+  },
+  {
+    "id": "modern_laundries",
+    "name_ar": "المغاسل الحديثة ومغاسل السجاد",
+    "badge_ar": "قطاع المغاسل الحديثة",
+    "visual_scene_no_humans": "crisp freshly pressed folded white linens and neatly hung tailored garments in an ultra-clean modern automated laundry studio, zero people",
+    "palette": {"bg": "#0c1f24", "accent": "#bce9f7", "accent2": "#6dbbd6"}
+  },
+  {
+    "id": "camping_outdoor_gear",
+    "name_ar": "مستلزمات الرحلات والتخييم",
+    "badge_ar": "قطاع الرحلات والتخييم",
+    "visual_scene_no_humans": "premium desert luxury glamping tent at sunset on golden sand dunes, modern portable lantern and outdoor coffee brewing kit, empty desert scene with zero people",
+    "palette": {"bg": "#1b1610", "accent": "#f5cf93", "accent2": "#c99247"}
+  },
+  {
+    "id": "auto_spare_parts",
+    "name_ar": "محلات قطع غيار السيارات",
+    "badge_ar": "قطاع قطع غيار السيارات",
+    "visual_scene_no_humans": "precision CNC-machined alloy brake rotor, forged wheel rim, metallic engine components arranged cleanly on matte dark surface, zero people",
+    "palette": {"bg": "#101418", "accent": "#e9c687", "accent2": "#b58b43"}
+  },
+  {
+    "id": "honey_organic_products",
+    "name_ar": "متاجر العسل والمنتجات الطبيعية",
+    "badge_ar": "قطاع العسل والمنتجات الطبيعية",
+    "visual_scene_no_humans": "glowing amber glass jars of pure Sidr honey with golden honeycomb slices and olive wood dipper on dark stone surface, warm golden lighting, zero people",
+    "palette": {"bg": "#1a150b", "accent": "#fad57d", "accent2": "#cf982d"}
+  },
+  {
+    "id": "smart_home_security",
+    "name_ar": "المنزل الذكي وكاميرات المراقبة",
+    "badge_ar": "قطاع المنزل الذكي والأمن",
+    "visual_scene_no_humans": "sleek matte black smart home wall control panel, minimalist dome security camera, smart door lock on modern oak door, zero people",
+    "palette": {"bg": "#0b1a1c", "accent": "#a5e8dc", "accent2": "#54b8a8"}
+  },
+  {
+    "id": "aluminum_glass_facades",
+    "name_ar": "الألمنيوم والزجاج والواجهات",
+    "badge_ar": "قطاع الألمنيوم والزجاج",
+    "visual_scene_no_humans": "modern floor-to-ceiling black aluminum frame glass sliding doors and sleek architectural glass villa facade at dusk, zero people",
+    "palette": {"bg": "#0b191c", "accent": "#e4d2b4", "accent2": "#a6906d"}
+  },
+  {
+    "id": "printing_advertising",
+    "name_ar": "المطابع ومراكز الدعاية والإعلان",
+    "badge_ar": "قطاع الدعاية والإعلان",
+    "visual_scene_no_humans": "embossed gold-foil luxury business cards, branded packaging boxes, color pantone fan decks neatly fanned on dark emerald desk, zero people",
+    "palette": {"bg": "#062119", "accent": "#f3d5a0", "accent2": "#c99b52"}
+  },
+  {
+    "id": "car_rental",
+    "name_ar": "شركات تأجير السيارات",
+    "badge_ar": "قطاع تأجير السيارات",
+    "visual_scene_no_humans": "lineup of polished modern executive sedans parked cleanly along a modern architectural glass driveway at golden hour, zero people",
+    "palette": {"bg": "#0c171c", "accent": "#f0cfa0", "accent2": "#be9254"}
+  },
+  {
+    "id": "coffee_roastery",
+    "name_ar": "محامص القهوة المختصة",
+    "badge_ar": "قطاع القهوة المختصة",
+    "visual_scene_no_humans": "artisan roasted coffee beans, minimalist matte emerald coffee bags, sleek pour-over glass carafe on dark walnut wood, zero people",
+    "palette": {"bg": "#15120f", "accent": "#f0cfa0", "accent2": "#bf8d52"}
+  },
+  {
+    "id": "sports_fields_booking",
+    "name_ar": "ملاعب كرة القدم والبادل",
+    "badge_ar": "قطاع الملاعب والبادل",
+    "visual_scene_no_humans": "illuminated modern blue padel court and lush green stadium turf under crisp night floodlights, completely empty court with zero people",
+    "palette": {"bg": "#081d22", "accent": "#a6e7c8", "accent2": "#52b88a"}
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "brand_name": "MH",
+  "brand_tagline_ar": "تصميم المواقع والتطبيقات لجميع الأنشطة",
+  "phone": "0506296572",
+  "whatsapp_label": "واتساب واتصال: 0506296572",
+  "cta_button_ar": "اطلب تصميمك الآن",
+  "logo_path": "assets/logo.png",
+  "timezone": "Asia/Riyadh",
+  "publish_hour_local": 7,
+  "alternate_formats": true,
+  "strict_no_humans": true,
+  "colors": {
+    "primary_dark": "#03261b",
+    "primary_emerald": "#063b2a",
+    "accent_gold": "#f1d7b0",
+    "accent_gold_deep": "#cfa56b",
+    "text_light": "#ffffff",
+    "text_muted": "#c4d6ce"
+  }
+}
