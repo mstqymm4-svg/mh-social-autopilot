@@ -1,8 +1,11 @@
 import base64
 import json
+import os
 import time
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
+
+import requests
 
 NO_HUMANS_ENFORCEMENT = (
     "STRICT MANDATORY RULE: ABSOLUTELY NO HUMANS, NO PEOPLE, NO MEN, NO WOMEN, "
@@ -14,14 +17,17 @@ NO_HUMANS_ENFORCEMENT = (
 
 TEXT_MODELS = [
     "gemini-3.5-flash-lite",
-    "gemini-4-hydrogen",
     "gemini-3.1-flash-lite",
+    "gemini-4-hydrogen",
 ]
 
 IMAGE_MODELS = [
     "gemini-nano-banana-2.1",
     "gemini-3.1-flash-lite-image",
 ]
+
+INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
+API_REVISION = "2026-05-20"
 
 CONTENT_SCHEMA: Dict[str, Any] = {
     "type": "object",
@@ -74,15 +80,60 @@ CONTENT_SCHEMA: Dict[str, Any] = {
 }
 
 
+def _extract_text_from_interaction(payload: Dict[str, Any]) -> Optional[str]:
+    for step in reversed(payload.get("steps", [])):
+        if step.get("type") == "model_output":
+            parts = [
+                c.get("text", "")
+                for c in step.get("content", [])
+                if c.get("type") == "text" and c.get("text")
+            ]
+            if parts:
+                return "".join(parts)
+    for out in reversed(payload.get("outputs", [])):
+        if out.get("type") == "text" and out.get("text"):
+            return out["text"]
+    return None
+
+
+def _extract_image_b64_from_interaction(payload: Dict[str, Any]) -> Optional[str]:
+    for step in reversed(payload.get("steps", [])):
+        if step.get("type") == "model_output":
+            for c in reversed(step.get("content", [])):
+                if c.get("type") == "image" and c.get("data"):
+                    return c["data"]
+    for out in reversed(payload.get("outputs", [])):
+        if out.get("type") == "image" and out.get("data"):
+            return out["data"]
+    return None
+
+
+def _post_interaction(body: Dict[str, Any], timeout_sec: int = 60) -> Dict[str, Any]:
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is not set.")
+
+    resp = requests.post(
+        INTERACTIONS_URL,
+        headers={
+            "x-goog-api-key": api_key,
+            "Content-Type": "application/json",
+            "Api-Revision": API_REVISION,
+        },
+        json=body,
+        timeout=timeout_sec,
+    )
+    if not resp.ok:
+        raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:400]}")
+    return resp.json()
+
+
 def generate_copy_and_prompt(
     niche: Dict[str, Any],
     brand: Dict[str, Any],
     fmt: str,
 ) -> Dict[str, Any]:
-    """Generate Arabic marketing copy + strict no-humans UI mockup prompt with automatic 503 fallback."""
-    from google import genai
-
-    client = genai.Client(http_options={"timeout": 60000})
+    """Generate Arabic marketing copy + strict no-humans UI mockup prompt with strict HTTP timeout."""
     phone = brand["phone"]
     brand_name = brand["brand_name"]
 
@@ -103,16 +154,22 @@ def generate_copy_and_prompt(
     for model_name in TEXT_MODELS:
         try:
             print(f"[MH Autopilot] Calling text model: {model_name}...", flush=True)
-            interaction = client.interactions.create(
-                model=model_name,
-                input=prompt,
-                response_format={
-                    "type": "text",
-                    "mime_type": "application/json",
-                    "schema": CONTENT_SCHEMA,
+            payload = _post_interaction(
+                {
+                    "model": model_name,
+                    "input": prompt,
+                    "response_format": {
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": CONTENT_SCHEMA,
+                    },
                 },
+                timeout_sec=45,
             )
-            data = json.loads(interaction.output_text)
+            raw_text = _extract_text_from_interaction(payload)
+            if not raw_text:
+                raise RuntimeError("Empty text response from Gemini.")
+            data = json.loads(raw_text)
             features = list(data.get("features") or [])[:3]
             while len(features) < 3:
                 features.append("تصميم عصري سريع ومتجاوب")
@@ -130,7 +187,10 @@ def generate_copy_and_prompt(
             print(f"[MH Autopilot] Text model {model_name} failed: {exc}", flush=True)
             time.sleep(2)
 
-    print(f"[MH Autopilot] All text models unavailable ({last_err}); using built-in Arabic template.", flush=True)
+    print(
+        f"[MH Autopilot] All text models unavailable ({last_err}); using built-in Arabic template.",
+        flush=True,
+    )
     return get_offline_demo_content(niche, brand)
 
 
@@ -170,48 +230,48 @@ def generate_mockup_image(
     content: Dict[str, Any],
     fmt: str,
     out_path: Path,
-) -> Path:
-    """Generate zero-humans UI mockup base image with explicit timeout and automatic model fallback."""
-    from google import genai
-
-    client = genai.Client(http_options={"timeout": 90000})
+) -> Optional[Path]:
+    """Generate zero-humans UI mockup via Gemini REST Interactions API with hard 65s socket timeout.
+    Returns None if image models are unavailable/quota-limited so caller can seamlessly use CSS 3D fallback."""
     aspect_ratio = "9:16" if fmt == "reel" else "4:5"
     image_prompt = build_image_prompt(niche, content, fmt)
 
-    last_err = None
     for model_name in IMAGE_MODELS:
-        for attempt in range(1, 3):
-            try:
-                print(
-                    f"[MH Autopilot] Calling image model: {model_name} (attempt {attempt})...",
-                    flush=True,
-                )
-                interaction = client.interactions.create(
-                    model=model_name,
-                    input=image_prompt,
-                    response_format={
+        try:
+            print(f"[MH Autopilot] Calling image model: {model_name} (timeout 65s)...", flush=True)
+            payload = _post_interaction(
+                {
+                    "model": model_name,
+                    "input": image_prompt,
+                    "response_format": {
                         "type": "image",
                         "aspect_ratio": aspect_ratio,
-                        "image_size": "2K",
+                        "image_size": "1K",
                     },
-                )
-                if not interaction.output_image or not interaction.output_image.data:
-                    raise RuntimeError(f"{model_name} returned no image data.")
+                },
+                timeout_sec=65,
+            )
+            img_b64 = _extract_image_b64_from_interaction(payload)
+            if not img_b64:
+                raise RuntimeError(f"{model_name} returned no image payload.")
 
-                out_path.parent.mkdir(parents=True, exist_ok=True)
-                img_bytes = base64.b64decode(interaction.output_image.data)
-                out_path.write_bytes(img_bytes)
-                print(
-                    f"[MH Autopilot] Mockup image generated ({len(img_bytes)} bytes) via {model_name}.",
-                    flush=True,
-                )
-                return out_path
-            except Exception as exc:
-                last_err = exc
-                print(f"[MH Autopilot] Image model {model_name} attempt {attempt} failed: {exc}", flush=True)
-                time.sleep(3)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            img_bytes = base64.b64decode(img_b64)
+            out_path.write_bytes(img_bytes)
+            print(
+                f"[MH Autopilot] Mockup image generated ({len(img_bytes)} bytes) via {model_name}.",
+                flush=True,
+            )
+            return out_path
+        except Exception as exc:
+            print(f"[MH Autopilot] Image model {model_name} failed: {exc}", flush=True)
+            time.sleep(2)
 
-    raise RuntimeError(f"All image generation models failed. Last error: {last_err}")
+    print(
+        "[MH Autopilot] Gemini image models unavailable — switching to built-in 3D luxury UI mockup renderer.",
+        flush=True,
+    )
+    return None
 
 
 def get_offline_demo_content(niche: Dict[str, Any], brand: Dict[str, Any]) -> Dict[str, Any]:

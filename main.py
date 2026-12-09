@@ -13,7 +13,7 @@ from src.content_generator import (
     get_offline_demo_content,
 )
 from src.publisher import publish_to_meta
-from src.renderer import render_post, render_reel
+from src.renderer import render_fallback_mockup, render_post, render_reel
 from src.state import load_state, pick_next_job, record_publish, save_state
 
 ROOT = Path(__file__).resolve().parent
@@ -101,13 +101,21 @@ def main() -> int:
         if not mockup_img.exists():
             raise FileNotFoundError(f"Demo image not found: {mockup_img}")
     else:
-        print("[MH Autopilot] Generating zero-humans mockup via Gemini Nano Banana 2.1...")
+        print("[MH Autopilot] Generating zero-humans mockup via Gemini Nano Banana 2.1...", flush=True)
         mockup_img = generate_mockup_image(
             niche=niche,
             content=content,
             fmt=fmt,
             out_path=work_dir / "mockup_base.png",
         )
+        if mockup_img is None:
+            mockup_img = render_fallback_mockup(
+                niche=niche,
+                content=content,
+                fmt=fmt,
+                out_png=work_dir / "mockup_fallback.png",
+                work_dir=work_dir,
+            )
 
     # 3. Render branded MH post or animated Reel
     logo_path = ROOT / brand["logo_path"]

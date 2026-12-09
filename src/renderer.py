@@ -59,6 +59,208 @@ def _chrome_screenshot(
     return out_png
 
 
+def render_fallback_mockup(
+    niche: Dict[str, Any],
+    content: Dict[str, Any],
+    fmt: str,
+    out_png: Path,
+    work_dir: Path,
+) -> Path:
+    """Render a luxury zero-humans 3D-styled desktop + mobile UI mockup via headless Chrome."""
+    width, height = (1080, 1920) if fmt == "reel" else (1080, 1350)
+    pal = niche.get("palette", {})
+    bg = pal.get("bg", "#032419")
+    accent = pal.get("accent", "#f1d7b0")
+    accent2 = pal.get("accent2", "#cfa56b")
+    niche_ar = html.escape(niche["name_ar"])
+    feats = [html.escape(f) for f in content.get("features", [])[:3]]
+    while len(feats) < 3:
+        feats.append("تجربة مستخدم فاخرة وسريعة")
+
+    if fmt == "reel":
+        device_html = f"""
+        <div class="phone-stage">
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="screen">
+              <div class="app-top">
+                <div class="app-pill">✦ منصة {niche_ar}</div>
+                <div class="app-title">واجهة تطبيق احترافية</div>
+              </div>
+              <div class="hero-card">
+                <div class="hero-glow"></div>
+                <div class="hero-label">حجز وطلب فوري • 24/7</div>
+                <div class="hero-stat">+320% نمو في الطلبات</div>
+                <div class="hero-bars">
+                  <span style="height:42%"></span><span style="height:64%"></span>
+                  <span style="height:52%"></span><span style="height:82%"></span>
+                  <span style="height:96%"></span>
+                </div>
+              </div>
+              <div class="ui-cards">
+                <div class="ui-row"><span class="ui-dot"></span><span>{feats[0]}</span></div>
+                <div class="ui-row"><span class="ui-dot"></span><span>{feats[1]}</span></div>
+                <div class="ui-row"><span class="ui-dot"></span><span>{feats[2]}</span></div>
+              </div>
+              <div class="app-btn">احجز خدمتك الآن ←</div>
+            </div>
+          </div>
+        </div>"""
+    else:
+        device_html = f"""
+        <div class="combo-stage">
+          <div class="laptop">
+            <div class="laptop-screen">
+              <div class="win-bar"><span></span><span></span><span></span></div>
+              <div class="web-hero">
+                <div class="web-badge">✦ تصميم موقع إلكتروني فاخر</div>
+                <div class="web-h">{niche_ar}</div>
+                <div class="web-grid">
+                  <div class="wcard"><b>01</b><p>{feats[0]}</p></div>
+                  <div class="wcard"><b>02</b><p>{feats[1]}</p></div>
+                  <div class="wcard"><b>03</b><p>{feats[2]}</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base"></div>
+          </div>
+          <div class="mini-phone">
+            <div class="mini-notch"></div>
+            <div class="mini-body">
+              <div class="mini-tag">تطبيق الجوال</div>
+              <div class="mini-chart">
+                <span style="height:45%"></span><span style="height:70%"></span>
+                <span style="height:60%"></span><span style="height:95%"></span>
+              </div>
+              <div class="mini-cta">طلب فوري ✓</div>
+            </div>
+          </div>
+        </div>"""
+
+    fallback_html = f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: {width}px; height: {height}px; overflow: hidden;
+    font-family: 'Noto Kufi Arabic', 'Noto Sans Arabic', sans-serif;
+    background: radial-gradient(circle at 50% 48%, #0a4632 0%, {bg} 56%, #02120c 100%);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+  }}
+  .grid-bg {{
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(241,215,176,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(241,215,176,0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }}
+  .glow {{
+    position: absolute; width: 760px; height: 760px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(241,215,176,0.18) 0%, rgba(241,215,176,0) 70%);
+  }}
+  .combo-stage {{ position: relative; z-index: 2; width: 960px; height: 540px; margin-top: 24px; }}
+  .laptop {{
+    position: absolute; right: 10px; top: 26px; width: 690px;
+    transform: perspective(1400px) rotateY(-6deg) rotateX(4deg);
+  }}
+  .laptop-screen {{
+    background: linear-gradient(155deg, #0b2b20, #051610);
+    border: 8px solid #2c3531; border-radius: 26px 26px 10px 10px;
+    padding: 24px 28px 34px; box-shadow: 0 36px 80px rgba(0,0,0,0.65);
+  }}
+  .win-bar {{ display: flex; gap: 8px; margin-bottom: 24px; direction: ltr; }}
+  .win-bar span {{ width: 12px; height: 12px; border-radius: 50%; background: rgba(241,215,176,0.45); }}
+  .web-badge {{
+    display: inline-block; padding: 7px 18px; border-radius: 999px;
+    background: rgba(241,215,176,0.14); border: 1px solid rgba(241,215,176,0.35);
+    color: {accent}; font-size: 16px; font-weight: 700; margin-bottom: 14px;
+  }}
+  .web-h {{ font-size: 32px; font-weight: 800; margin-bottom: 22px; color: #fff; }}
+  .web-grid {{ display: flex; gap: 12px; }}
+  .wcard {{
+    flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(241,215,176,0.2);
+    border-radius: 18px; padding: 16px 12px;
+  }}
+  .wcard b {{ display: block; color: {accent}; font-size: 19px; margin-bottom: 6px; }}
+  .wcard p {{ font-size: 15px; line-height: 1.5; color: #e4eee9; font-weight: 600; }}
+  .laptop-base {{
+    height: 20px; width: 730px; margin-right: -20px;
+    background: linear-gradient(180deg, #4b5450, #232826);
+    border-radius: 0 0 18px 18px; box-shadow: 0 24px 40px rgba(0,0,0,0.6);
+  }}
+  .mini-phone {{
+    position: absolute; left: 10px; bottom: 16px; width: 245px; height: 445px;
+    background: #061b14; border: 7px solid #cfa56b; border-radius: 38px;
+    padding: 18px; box-shadow: 0 32px 70px rgba(0,0,0,0.72);
+    transform: perspective(1200px) rotateY(10deg);
+  }}
+  .mini-notch {{ width: 78px; height: 18px; background: #000; border-radius: 12px; margin: 0 auto 20px; }}
+  .mini-tag {{ color: {accent}; font-size: 18px; font-weight: 800; text-align: center; margin-bottom: 18px; }}
+  .mini-chart {{
+    height: 180px; background: rgba(255,255,255,0.05); border-radius: 20px;
+    border: 1px solid rgba(241,215,176,0.2); padding: 20px;
+    display: flex; align-items: flex-end; justify-content: space-around; gap: 10px; margin-bottom: 22px;
+  }}
+  .mini-chart span {{
+    width: 28px; border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(180deg, {accent}, {accent2});
+  }}
+  .mini-cta {{
+    text-align: center; padding: 14px; border-radius: 16px;
+    background: linear-gradient(135deg, {accent}, {accent2});
+    color: #032016; font-size: 18px; font-weight: 800;
+  }}
+  .phone-stage {{ position: relative; z-index: 2; margin-top: -30px; }}
+  .phone {{
+    width: 520px; height: 940px; background: #051811;
+    border: 12px solid #d5b27c; border-radius: 64px; padding: 26px;
+    box-shadow: 0 42px 96px rgba(0,0,0,0.72);
+  }}
+  .notch {{ width: 150px; height: 30px; background: #000; border-radius: 18px; margin: 0 auto 26px; }}
+  .screen {{ display: flex; flex-direction: column; gap: 22px; }}
+  .app-top {{ text-align: center; }}
+  .app-pill {{
+    display: inline-block; padding: 8px 20px; border-radius: 999px;
+    background: rgba(241,215,176,0.15); color: {accent}; font-size: 20px; font-weight: 700; margin-bottom: 12px;
+  }}
+  .app-title {{ font-size: 32px; font-weight: 800; }}
+  .hero-card {{
+    position: relative; overflow: hidden; padding: 26px; border-radius: 28px;
+    background: linear-gradient(145deg, rgba(241,215,176,0.16), rgba(255,255,255,0.04));
+    border: 1px solid rgba(241,215,176,0.3);
+  }}
+  .hero-label {{ font-size: 19px; color: {accent}; font-weight: 700; margin-bottom: 8px; }}
+  .hero-stat {{ font-size: 28px; font-weight: 800; margin-bottom: 20px; }}
+  .hero-bars {{ height: 140px; display: flex; align-items: flex-end; gap: 16px; }}
+  .hero-bars span {{
+    flex: 1; border-radius: 10px 10px 4px 4px;
+    background: linear-gradient(180deg, {accent}, {accent2});
+  }}
+  .ui-cards {{ display: flex; flex-direction: column; gap: 14px; }}
+  .ui-row {{
+    display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(241,215,176,0.18);
+    font-size: 22px; font-weight: 700;
+  }}
+  .ui-dot {{ width: 14px; height: 14px; border-radius: 50%; background: {accent}; flex-shrink: 0; }}
+  .app-btn {{
+    text-align: center; padding: 20px; border-radius: 20px;
+    background: linear-gradient(135deg, {accent}, {accent2});
+    color: #032016; font-size: 24px; font-weight: 800;
+  }}
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  {device_html}
+</body>
+</html>
+"""
+    return _chrome_screenshot(fallback_html, out_png, work_dir, width, height, transparent=False)
+
+
 def render_post(
     mockup_img: Path,
     logo_path: Path,
