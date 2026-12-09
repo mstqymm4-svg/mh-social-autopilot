@@ -40,16 +40,22 @@ def _chrome_screenshot(
         "--headless=new",
         "--no-sandbox",
         "--disable-gpu",
+        "--disable-dev-shm-usage",
+        "--disable-extensions",
+        "--disable-background-networking",
+        "--disable-sync",
+        "--no-first-run",
         "--hide-scrollbars",
         f"--window-size={width},{height}",
         "--force-device-scale-factor=1",
+        "--virtual-time-budget=5000",
         f"--screenshot={out_png}",
     ]
     if transparent:
         cmd.append("--default-background-color=00000000")
     cmd.append(f"file://{html_file.resolve()}")
 
-    subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
     return out_png
 
 

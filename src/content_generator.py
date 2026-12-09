@@ -1,6 +1,6 @@
 import base64
 import json
-import os
+import time
 from pathlib import Path
 from typing import Any, Dict
 
@@ -11,6 +11,17 @@ NO_HUMANS_ENFORCEMENT = (
     "or inside any laptop/phone screen. Show ONLY inanimate objects, luxury products, "
     "empty architectural interiors, decor, tools, food, vehicles, or abstract UI elements."
 )
+
+TEXT_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-4-hydrogen",
+    "gemini-3.1-flash-lite",
+]
+
+IMAGE_MODELS = [
+    "gemini-nano-banana-2.1",
+    "gemini-3.1-flash-lite-image",
+]
 
 CONTENT_SCHEMA: Dict[str, Any] = {
     "type": "object",
@@ -68,10 +79,10 @@ def generate_copy_and_prompt(
     brand: Dict[str, Any],
     fmt: str,
 ) -> Dict[str, Any]:
-    """Generate Arabic marketing copy + strict no-humans UI mockup prompt via Gemini 4 Hydrogen."""
+    """Generate Arabic marketing copy + strict no-humans UI mockup prompt with automatic 503 fallback."""
     from google import genai
 
-    client = genai.Client()
+    client = genai.Client(http_options={"timeout": 60000})
     phone = brand["phone"]
     brand_name = brand["brand_name"]
 
@@ -88,30 +99,39 @@ def generate_copy_and_prompt(
 5. حقل `mockup_scene_en` بالإنجليزية يصف تفاصيل واجهة الموقع/التطبيق المعروضة على اللابتوب والجوال وخلفية الاستوديو للنشاط ({niche['visual_scene_no_humans']}).
 6. **شرط صارم لا يُكسر أبداً:** يمنع منعاً باتاً وجود أي إنسان (لا رجل، لا امرأة، لا طفل، لا وجه، لا يد، لا ظل بشري) في الوصف البصري `mockup_scene_en` — اعرض فقط منتجات، ديكورات فارغة، أدوات، مباني، أو واجهات نظيفة."""
 
-    interaction = client.interactions.create(
-        model="gemini-4-hydrogen",
-        input=prompt,
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": CONTENT_SCHEMA,
-        },
-    )
-    data = json.loads(interaction.output_text)
-    # Guarantee exactly 3 features
-    features = list(data.get("features") or [])[:3]
-    while len(features) < 3:
-        features.append("تصميم عصري سريع ومتجاوب")
-    data["features"] = features
+    last_err = None
+    for model_name in TEXT_MODELS:
+        try:
+            print(f"[MH Autopilot] Calling text model: {model_name}...", flush=True)
+            interaction = client.interactions.create(
+                model=model_name,
+                input=prompt,
+                response_format={
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": CONTENT_SCHEMA,
+                },
+            )
+            data = json.loads(interaction.output_text)
+            features = list(data.get("features") or [])[:3]
+            while len(features) < 3:
+                features.append("تصميم عصري سريع ومتجاوب")
+            data["features"] = features
 
-    # Ensure phone number is always present in caption
-    if phone not in data.get("caption_ar", ""):
-        data["caption_ar"] = (
-            data.get("caption_ar", "").rstrip()
-            + f"\n\n📞 للتواصل واتساب واتصال: {phone}"
-        )
+            if phone not in data.get("caption_ar", ""):
+                data["caption_ar"] = (
+                    data.get("caption_ar", "").rstrip()
+                    + f"\n\n📞 للتواصل واتساب واتصال: {phone}"
+                )
+            print(f"[MH Autopilot] Text generated successfully via {model_name}.", flush=True)
+            return data
+        except Exception as exc:
+            last_err = exc
+            print(f"[MH Autopilot] Text model {model_name} failed: {exc}", flush=True)
+            time.sleep(2)
 
-    return data
+    print(f"[MH Autopilot] All text models unavailable ({last_err}); using built-in Arabic template.", flush=True)
+    return get_offline_demo_content(niche, brand)
 
 
 def build_image_prompt(niche: Dict[str, Any], content: Dict[str, Any], fmt: str) -> str:
@@ -151,34 +171,51 @@ def generate_mockup_image(
     fmt: str,
     out_path: Path,
 ) -> Path:
-    """Generate zero-humans UI mockup base image using Gemini Nano Banana 2.1."""
+    """Generate zero-humans UI mockup base image with explicit timeout and automatic model fallback."""
     from google import genai
 
-    client = genai.Client()
+    client = genai.Client(http_options={"timeout": 90000})
     aspect_ratio = "9:16" if fmt == "reel" else "4:5"
     image_prompt = build_image_prompt(niche, content, fmt)
 
-    interaction = client.interactions.create(
-        model="gemini-nano-banana-2.1",
-        input=image_prompt,
-        response_format={
-            "type": "image",
-            "aspect_ratio": aspect_ratio,
-            "image_size": "2K",
-        },
-    )
+    last_err = None
+    for model_name in IMAGE_MODELS:
+        for attempt in range(1, 3):
+            try:
+                print(
+                    f"[MH Autopilot] Calling image model: {model_name} (attempt {attempt})...",
+                    flush=True,
+                )
+                interaction = client.interactions.create(
+                    model=model_name,
+                    input=image_prompt,
+                    response_format={
+                        "type": "image",
+                        "aspect_ratio": aspect_ratio,
+                        "image_size": "2K",
+                    },
+                )
+                if not interaction.output_image or not interaction.output_image.data:
+                    raise RuntimeError(f"{model_name} returned no image data.")
 
-    if not interaction.output_image or not interaction.output_image.data:
-        raise RuntimeError("Gemini Nano Banana 2.1 returned no image data.")
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                img_bytes = base64.b64decode(interaction.output_image.data)
+                out_path.write_bytes(img_bytes)
+                print(
+                    f"[MH Autopilot] Mockup image generated ({len(img_bytes)} bytes) via {model_name}.",
+                    flush=True,
+                )
+                return out_path
+            except Exception as exc:
+                last_err = exc
+                print(f"[MH Autopilot] Image model {model_name} attempt {attempt} failed: {exc}", flush=True)
+                time.sleep(3)
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    img_bytes = base64.b64decode(interaction.output_image.data)
-    out_path.write_bytes(img_bytes)
-    return out_path
+    raise RuntimeError(f"All image generation models failed. Last error: {last_err}")
 
 
 def get_offline_demo_content(niche: Dict[str, Any], brand: Dict[str, Any]) -> Dict[str, Any]:
-    """Fallback sample content for local offline testing without calling Gemini API."""
+    """Fallback sample content for local offline testing or API outage resilience."""
     phone = brand["phone"]
     brand_name = brand["brand_name"]
     name_ar = niche["name_ar"]
