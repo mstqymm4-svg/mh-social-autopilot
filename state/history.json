@@ -1,6 +1,23 @@
 {
-  "next_niche_index": 0,
-  "next_format": "post",
-  "total_published": 0,
-  "history": []
+  "next_niche_index": 1,
+  "next_format": "reel",
+  "total_published": 1,
+  "history": [
+    {
+      "timestamp_utc": "2026-12-10T00:27:01.732204+00:00",
+      "niche_id": "painting_decor",
+      "niche_ar": "الدهان والديكور الداخلي",
+      "format": "post",
+      "result": {
+        "facebook": {
+          "id": "122105263953571111",
+          "post_id": "1560289270500638_122105263977571111"
+        },
+        "media_url": "https://res.cloudinary.com/qrgilm3r/image/upload/v1796862406/mh-social-autopilot/ahyenxxssnmvf5ea8ie2.png",
+        "instagram": {
+          "id": "18166123885501729"
+        }
+      }
+    }
+  ]
 }
