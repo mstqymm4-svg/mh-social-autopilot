@@ -1,7 +1,7 @@
 {
-  "next_niche_index": 1,
-  "next_format": "reel",
-  "total_published": 1,
+  "next_niche_index": 2,
+  "next_format": "both",
+  "total_published": 2,
   "history": [
     {
       "timestamp_utc": "2026-12-10T00:27:01.732204+00:00",
@@ -16,6 +16,33 @@
         "media_url": "https://res.cloudinary.com/qrgilm3r/image/upload/v1796862406/mh-social-autopilot/ahyenxxssnmvf5ea8ie2.png",
         "instagram": {
           "id": "18166123885501729"
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-10T17:29:40.804226+00:00",
+      "niche_id": "upholstery_furnishing",
+      "niche_ar": "التفريش وتنجيد المجالس والكنب",
+      "format": "both",
+      "result": {
+        "post": {
+          "facebook": {
+            "id": "122105914695571111",
+            "post_id": "1560289270500638_122105914713571111"
+          },
+          "media_url": "https://res.cloudinary.com/qrgilm3r/image/upload/v1796923692/mh-social-autopilot/yjkkmlyn0hki4i1ytvgh.png",
+          "instagram": {
+            "id": "17980979118171507"
+          }
+        },
+        "reel": {
+          "facebook": {
+            "id": "27418289344535047"
+          },
+          "media_url": "https://res.cloudinary.com/qrgilm3r/video/upload/v1796923728/mh-social-autopilot/ka3jx9gk34xppmaqo8wh.mp4",
+          "instagram": {
+            "id": "18383190751243245"
+          }
         }
       }
     }
