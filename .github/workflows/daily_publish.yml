@@ -5,29 +5,6 @@ on:
     # 03:53 UTC = 06:53 AM KSA (off-peak minute to avoid GitHub's :00 hourly cron delay, lands ~7:00 AM KSA)
     - cron: "53 3 * * *"
   workflow_dispatch:
-    inputs:
-      dry_run:
-        description: "تشغيل تجريبي بدون نشر فعلي؟ (true = تجربة فقط / false = نشر فعلي)"
-        required: true
-        default: "false"
-        type: choice
-        options:
-          - "false"
-          - "true"
-      format:
-        description: "نوع المنشور اليومي (both = بوست وريلز معاً / post = بوست فقط / reel = ريلز فقط)"
-        required: false
-        default: "both"
-        type: choice
-        options:
-          - "both"
-          - "post"
-          - "reel"
-      niche:
-        description: "اختيار نشاط محدد بالاسم الإنجليزي (اختياري، اتركه فارغ للتناوب التلقائي)"
-        required: false
-        default: ""
-        type: string
 
 permissions:
   contents: write
@@ -70,15 +47,6 @@ jobs:
           CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
         run: |
           ARGS=""
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            ARGS="$ARGS --dry-run"
-          fi
-          if [ -n "${{ github.event.inputs.format }}" ]; then
-            ARGS="$ARGS --format ${{ github.event.inputs.format }}"
-          fi
-          if [ -n "${{ github.event.inputs.niche }}" ]; then
-            ARGS="$ARGS --niche ${{ github.event.inputs.niche }}"
-          fi
           python -u main.py $ARGS
 
       - name: Upload generated post/reel as downloadable artifact
@@ -89,7 +57,6 @@ jobs:
           retention-days: 14
 
       - name: Commit updated rotation state
-        if: github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "MH Autopilot Bot"
           git config user.email "bot@mh-autopilot.local"
