@@ -1,9 +1,6 @@
 name: MH Daily Auto-Publish (7:00 AM KSA)
 
 on:
-  schedule:
-    # 03:53 UTC = 06:53 AM KSA (off-peak minute to avoid GitHub's :00 hourly cron delay, lands ~7:00 AM KSA)
-    - cron: "53 3 * * *"
   workflow_dispatch:
 
 permissions:
