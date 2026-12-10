@@ -1,7 +1,7 @@
 {
-  "next_niche_index": 2,
+  "next_niche_index": 3,
   "next_format": "both",
-  "total_published": 2,
+  "total_published": 3,
   "history": [
     {
       "timestamp_utc": "2026-12-10T00:27:01.732204+00:00",
@@ -42,6 +42,33 @@
           "media_url": "https://res.cloudinary.com/qrgilm3r/video/upload/v1796923728/mh-social-autopilot/ka3jx9gk34xppmaqo8wh.mp4",
           "instagram": {
             "id": "18383190751243245"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-10T18:47:13.185404+00:00",
+      "niche_id": "restaurants_cafes",
+      "niche_ar": "المطاعم والكافيهات",
+      "format": "both",
+      "result": {
+        "post": {
+          "facebook": {
+            "id": "122105981019571111",
+            "post_id": "1560289270500638_122105981061571111"
+          },
+          "media_url": "https://res.cloudinary.com/qrgilm3r/image/upload/v1796928354/mh-social-autopilot/n1bh3ldvtqxp2vjzpivt.png",
+          "instagram": {
+            "id": "18106173296651500"
+          }
+        },
+        "reel": {
+          "facebook": {
+            "id": "1899460364804374"
+          },
+          "media_url": "https://res.cloudinary.com/qrgilm3r/video/upload/v1796928395/mh-social-autopilot/tg1cms4bdr2hjcyazdtg.mp4",
+          "instagram": {
+            "id": "18101591843398288"
           }
         }
       }
