@@ -2,8 +2,10 @@ import argparse
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any, Dict, List
 
 from dotenv import load_dotenv
 
@@ -24,6 +26,62 @@ def load_json(path: Path):
         return json.load(f)
 
 
+def build_and_publish_single(
+    fmt: str,
+    niche: Dict[str, Any],
+    brand: Dict[str, Any],
+    content: Dict[str, Any],
+    full_caption: str,
+    run_dir: Path,
+    dry_run: bool,
+    demo_image: str | None = None,
+) -> Dict[str, Any]:
+    work_dir = run_dir / f"work_{fmt}"
+    work_dir.mkdir(parents=True, exist_ok=True)
+
+    # Generate or load zero-humans base mockup
+    if demo_image:
+        mockup_img = Path(demo_image).resolve()
+        if not mockup_img.exists():
+            raise FileNotFoundError(f"Demo image not found: {mockup_img}")
+    else:
+        print(f"[MH Autopilot] Preparing {fmt.upper()} base mockup (strictly zero humans)...", flush=True)
+        mockup_img = generate_mockup_image(
+            niche=niche,
+            content=content,
+            fmt=fmt,
+            out_path=work_dir / f"mockup_{fmt}.png",
+        )
+        if mockup_img is None:
+            mockup_img = render_fallback_mockup(
+                niche=niche,
+                content=content,
+                fmt=fmt,
+                out_png=work_dir / f"mockup_{fmt}_fallback.png",
+                work_dir=work_dir,
+            )
+
+    logo_path = ROOT / brand["logo_path"]
+    if fmt == "reel":
+        final_media = run_dir / f"mh_reel_{niche['id']}.mp4"
+        print("[MH Autopilot] Rendering 1080x1920 animated Reel MP4...", flush=True)
+        render_reel(mockup_img, logo_path, niche, content, brand, final_media, work_dir)
+    else:
+        final_media = run_dir / f"mh_post_{niche['id']}.png"
+        print("[MH Autopilot] Rendering 1080x1350 branded Post PNG...", flush=True)
+        render_post(mockup_img, logo_path, niche, content, brand, final_media, work_dir)
+
+    print(f"[MH Autopilot] Final {fmt.upper()} ready: {final_media}", flush=True)
+
+    if dry_run:
+        return {"dry_run": True, "file": str(final_media)}
+
+    print(f"[MH Autopilot] Publishing {fmt.upper()} to Facebook & Instagram via Meta Graph API...", flush=True)
+    res = publish_to_meta(final_media, full_caption, fmt)
+    print(f"[MH Autopilot] {fmt.upper()} publish result: {json.dumps(res, ensure_ascii=False)}", flush=True)
+    return res
+
+
 def main() -> int:
     load_dotenv(ROOT / ".env")
 
@@ -37,9 +95,9 @@ def main() -> int:
     )
     parser.add_argument(
         "--format",
-        choices=["post", "reel"],
+        choices=["both", "post", "reel"],
         default=None,
-        help="Force output format instead of daily alternating rotation.",
+        help="Output format: 'both' (Post + Reel together, default), 'post', or 'reel'.",
     )
     parser.add_argument(
         "--niche",
@@ -49,7 +107,7 @@ def main() -> int:
     parser.add_argument(
         "--demo-image",
         default=None,
-        help="Use a local mockup image instead of calling Gemini image generation (useful for offline tests).",
+        help="Use a local mockup image instead of calling Gemini image generation.",
     )
     parser.add_argument(
         "--offline-copy",
@@ -63,28 +121,33 @@ def main() -> int:
     state_path = ROOT / "state" / "history.json"
     state = load_state(state_path)
 
+    default_fmt = brand.get("daily_format", "both")
     niche, niche_idx, fmt = pick_next_job(
         niches=niches,
         state=state,
+        default_format=default_fmt,
         forced_niche_id=args.niche,
         forced_format=args.format,
     )
 
+    formats_to_run: List[str] = ["post", "reel"] if fmt == "both" else [fmt]
+
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     run_dir = ROOT / "output" / f"{stamp}_{niche['id']}_{fmt}"
-    work_dir = run_dir / "work"
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"[MH Autopilot] Niche #{niche_idx + 1}/{len(niches)}: {niche['name_ar']} ({niche['id']})")
-    print(f"[MH Autopilot] Format: {fmt.upper()} | Dry run: {args.dry_run}")
+    print(
+        f"[MH Autopilot] Niche #{niche_idx + 1}/{len(niches)}: {niche['name_ar']} ({niche['id']})",
+        flush=True,
+    )
+    print(f"[MH Autopilot] Mode: {fmt.upper()} ({', '.join(formats_to_run)}) | Dry run: {args.dry_run}", flush=True)
 
-    # 1. Generate Arabic copy + strict no-humans visual prompt
+    # 1. Generate Arabic copy once for today's niche
     if args.offline_copy or not os.getenv("GEMINI_API_KEY"):
         if not args.offline_copy:
-            print("[MH Autopilot] GEMINI_API_KEY not set — falling back to offline copy.")
+            print("[MH Autopilot] GEMINI_API_KEY not set — falling back to offline copy.", flush=True)
         content = get_offline_demo_content(niche, brand)
     else:
-        print("[MH Autopilot] Generating Arabic copy via Gemini 4 Hydrogen...")
         content = generate_copy_and_prompt(niche, brand, fmt)
 
     hashtags_str = " ".join(content.get("hashtags", []))
@@ -95,50 +158,26 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    # 2. Generate or load base mockup image (strictly zero humans)
-    if args.demo_image:
-        mockup_img = Path(args.demo_image).resolve()
-        if not mockup_img.exists():
-            raise FileNotFoundError(f"Demo image not found: {mockup_img}")
-    else:
-        print("[MH Autopilot] Generating zero-humans mockup via Gemini Nano Banana 2.1...", flush=True)
-        mockup_img = generate_mockup_image(
+    # 2. Render & publish each format (Post + Reel when mode is 'both')
+    all_results: Dict[str, Any] = {}
+    for idx, item_fmt in enumerate(formats_to_run):
+        if idx > 0 and not args.dry_run:
+            time.sleep(5)
+        all_results[item_fmt] = build_and_publish_single(
+            fmt=item_fmt,
             niche=niche,
+            brand=brand,
             content=content,
-            fmt=fmt,
-            out_path=work_dir / "mockup_base.png",
+            full_caption=full_caption,
+            run_dir=run_dir,
+            dry_run=args.dry_run,
+            demo_image=args.demo_image,
         )
-        if mockup_img is None:
-            mockup_img = render_fallback_mockup(
-                niche=niche,
-                content=content,
-                fmt=fmt,
-                out_png=work_dir / "mockup_fallback.png",
-                work_dir=work_dir,
-            )
 
-    # 3. Render branded MH post or animated Reel
-    logo_path = ROOT / brand["logo_path"]
-    if fmt == "reel":
-        final_media = run_dir / f"mh_reel_{niche['id']}.mp4"
-        print("[MH Autopilot] Rendering 1080x1920 animated Reel MP4...")
-        render_reel(mockup_img, logo_path, niche, content, brand, final_media, work_dir)
-    else:
-        final_media = run_dir / f"mh_post_{niche['id']}.png"
-        print("[MH Autopilot] Rendering 1080x1350 branded Post PNG...")
-        render_post(mockup_img, logo_path, niche, content, brand, final_media, work_dir)
-
-    print(f"[MH Autopilot] Final media ready: {final_media}")
-
-    # 4. Publish to Facebook Page + Instagram Business Account
     if args.dry_run:
-        print("[MH Autopilot] Dry-run enabled — skipping Meta API publish and state update.")
-        print("\n--- Caption Preview ---\n" + full_caption + "\n-----------------------")
+        print("[MH Autopilot] Dry-run enabled — skipping state update.", flush=True)
+        print("\n--- Caption Preview ---\n" + full_caption + "\n-----------------------", flush=True)
         return 0
-
-    print("[MH Autopilot] Publishing to Facebook & Instagram via Meta Graph API...")
-    pub_result = publish_to_meta(final_media, full_caption, fmt)
-    print("[MH Autopilot] Publish result:", json.dumps(pub_result, ensure_ascii=False))
 
     updated_state = record_publish(
         state=state,
@@ -146,12 +185,13 @@ def main() -> int:
         niche_idx=niche_idx,
         total_niches=len(niches),
         fmt=fmt,
-        publish_result=pub_result,
+        publish_result=all_results,
     )
     save_state(state_path, updated_state)
     print(
-        f"[MH Autopilot] Done! Next run will target niche index "
-        f"{updated_state['next_niche_index']} ({updated_state['next_format'].upper()})."
+        f"[MH Autopilot] Done! Published {', '.join(formats_to_run).upper()} successfully. "
+        f"Next run will target niche index {updated_state['next_niche_index']}.",
+        flush=True,
     )
     return 0
 

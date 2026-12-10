@@ -2,8 +2,8 @@ name: MH Daily Auto-Publish (7:00 AM KSA)
 
 on:
   schedule:
-    # 04:00 UTC = 07:00 AM Saudi Arabia Time (UTC+3) every single day
-    - cron: "0 4 * * *"
+    # 03:53 UTC = 06:53 AM KSA (off-peak minute to avoid GitHub's :00 hourly cron delay, lands ~7:00 AM KSA)
+    - cron: "53 3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -15,12 +15,12 @@ on:
           - "false"
           - "true"
       format:
-        description: "تحديد نوع المنشور (اتركه auto للتنويع اليومي التلقائي)"
+        description: "نوع المنشور اليومي (both = بوست وريلز معاً / post = بوست فقط / reel = ريلز فقط)"
         required: false
-        default: "auto"
+        default: "both"
         type: choice
         options:
-          - "auto"
+          - "both"
           - "post"
           - "reel"
       niche:
@@ -39,7 +39,7 @@ concurrency:
 jobs:
   publish-daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -73,7 +73,7 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
-          if [ -n "${{ github.event.inputs.format }}" ] && [ "${{ github.event.inputs.format }}" != "auto" ]; then
+          if [ -n "${{ github.event.inputs.format }}" ]; then
             ARGS="$ARGS --format ${{ github.event.inputs.format }}"
           fi
           if [ -n "${{ github.event.inputs.niche }}" ]; then

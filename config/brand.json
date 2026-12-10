@@ -7,7 +7,8 @@
   "logo_path": "assets/logo.png",
   "timezone": "Asia/Riyadh",
   "publish_hour_local": 7,
-  "alternate_formats": true,
+  "daily_format": "both",
+  "alternate_formats": false,
   "strict_no_humans": true,
   "colors": {
     "primary_dark": "#03261b",

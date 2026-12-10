@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 DEFAULT_STATE: Dict[str, Any] = {
     "next_niche_index": 0,
-    "next_format": "post",
+    "next_format": "both",
     "total_published": 0,
     "history": [],
 }
@@ -31,6 +31,7 @@ def save_state(state_path: Path, state: Dict[str, Any]) -> None:
 def pick_next_job(
     niches: List[Dict[str, Any]],
     state: Dict[str, Any],
+    default_format: str = "both",
     forced_niche_id: Optional[str] = None,
     forced_format: Optional[str] = None,
 ) -> Tuple[Dict[str, Any], int, str]:
@@ -47,9 +48,15 @@ def pick_next_job(
         niche_idx = int(state.get("next_niche_index", 0)) % len(niches)
         niche = niches[niche_idx]
 
-    fmt = forced_format or state.get("next_format", "post")
-    if fmt not in ("post", "reel"):
-        fmt = "post"
+    if forced_format in ("post", "reel", "both"):
+        fmt = forced_format
+    elif default_format == "both":
+        fmt = "both"
+    else:
+        fmt = state.get("next_format", "post")
+        if fmt not in ("post", "reel", "both"):
+            fmt = "both"
+
     return niche, niche_idx, fmt
 
 
@@ -62,7 +69,7 @@ def record_publish(
     publish_result: Dict[str, Any],
 ) -> Dict[str, Any]:
     state["next_niche_index"] = (niche_idx + 1) % total_niches
-    state["next_format"] = "reel" if fmt == "post" else "post"
+    state["next_format"] = "both" if fmt == "both" else ("reel" if fmt == "post" else "post")
     state["total_published"] = int(state.get("total_published", 0)) + 1
 
     entry = {
@@ -74,6 +81,5 @@ def record_publish(
     }
     history = state.get("history", [])
     history.append(entry)
-    # Keep last 120 entries so the file stays compact
     state["history"] = history[-120:]
     return state
