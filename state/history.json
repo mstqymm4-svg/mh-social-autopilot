@@ -1,7 +1,7 @@
 {
-  "next_niche_index": 4,
+  "next_niche_index": 5,
   "next_format": "both",
-  "total_published": 4,
+  "total_published": 5,
   "history": [
     {
       "timestamp_utc": "2026-12-10T00:27:01.732204+00:00",
@@ -96,6 +96,33 @@
           "media_url": "https://res.cloudinary.com/qrgilm3r/video/upload/v1796961727/mh-social-autopilot/mfustkfg9szej1dxmbbn.mp4",
           "instagram": {
             "id": "18257532397310226"
+          }
+        }
+      }
+    },
+    {
+      "timestamp_utc": "2026-12-12T04:03:04.804085+00:00",
+      "niche_id": "car_showrooms",
+      "niche_ar": "معارض السيارات",
+      "format": "both",
+      "result": {
+        "post": {
+          "facebook": {
+            "id": "122107349355571111",
+            "post_id": "1560289270500638_122107349373571111"
+          },
+          "media_url": "https://res.cloudinary.com/qrgilm3r/image/upload/v1797048106/mh-social-autopilot/hagyidzcbvdgltndbgrg.png",
+          "instagram": {
+            "id": "18057056009601240"
+          }
+        },
+        "reel": {
+          "facebook": {
+            "id": "1943529330359586"
+          },
+          "media_url": "https://res.cloudinary.com/qrgilm3r/video/upload/v1797048148/mh-social-autopilot/kxczwch4e8js96bunje8.mp4",
+          "instagram": {
+            "id": "18163919227508717"
           }
         }
       }
